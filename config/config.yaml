@@ -1,0 +1,674 @@
+# =============================================================================
+# DIAGRAM-AS-CODE GENERATOR - CONFIGURATION FILE
+# =============================================================================
+# This configuration file controls all aspects of the diagram generation
+# application. Each section is documented with available options and defaults.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# APPLICATION SETTINGS
+# -----------------------------------------------------------------------------
+# General application configuration options
+# -----------------------------------------------------------------------------
+application:
+  # Name of the application (used in logs and output)
+  name: "Diagram-as-Code Generator"
+
+  # Version of the configuration schema
+  version: "1.0.0"
+
+  # Logging level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_level: "INFO"
+
+  # Output directory for generated diagrams (relative or absolute path)
+  output_dir: "./output"
+
+  # Temporary directory for intermediate files
+  temp_dir: "./temp"
+
+  # Whether to clean temporary files after generation
+  cleanup_temp: true
+
+# -----------------------------------------------------------------------------
+# LLM CONFIGURATION (AWS BEDROCK)
+# -----------------------------------------------------------------------------
+# Settings for the Large Language Model used to generate diagram code
+# from natural language prompts
+# -----------------------------------------------------------------------------
+llm:
+  # Provider: Currently supports "bedrock"
+  # Future support planned for: "openai", "anthropic", "local"
+  provider: "bedrock"
+
+  # AWS Bedrock specific configuration
+  bedrock:
+    # AWS region where Bedrock is available
+    # Available regions: us-east-1, us-west-2, eu-west-1, ap-southeast-1, etc.
+    region: "us-east-1"
+
+    # Model ID to use for diagram generation
+    # Available models:
+    #   - anthropic.claude-3-sonnet-20240229-v1:0 (Recommended - balanced)
+    #   - anthropic.claude-3-haiku-20240307-v1:0 (Faster, less capable)
+    #   - anthropic.claude-3-opus-20240229-v1:0 (Most capable, slower)
+    #   - anthropic.claude-3-5-sonnet-20240620-v1:0 (Latest Sonnet)
+    #   - amazon.titan-text-express-v1 (Amazon's model)
+    #   - meta.llama3-70b-instruct-v1:0 (Meta's Llama 3)
+    model_id: "anthropic.claude-3-sonnet-20240229-v1:0"
+
+    # Maximum tokens to generate in response
+    # Range: 1-4096 (model dependent)
+    max_tokens: 4096
+
+    # Temperature for response randomness
+    # Range: 0.0-1.0 (0.0 = deterministic, 1.0 = creative)
+    temperature: 0.3
+
+    # Top-p (nucleus) sampling parameter
+    # Range: 0.0-1.0 (lower = more focused, higher = more diverse)
+    top_p: 0.9
+
+    # AWS credentials profile name (from ~/.aws/credentials)
+    # Set to null to use default credential chain
+    profile_name: null
+
+    # Request timeout in seconds
+    timeout: 120
+
+    # Number of retries for failed requests
+    max_retries: 3
+
+# -----------------------------------------------------------------------------
+# DIAGRAM TYPES CONFIGURATION
+# -----------------------------------------------------------------------------
+# Configure available diagram types and their specific settings
+# Each type has its own renderer, templates, and output options
+# -----------------------------------------------------------------------------
+diagram_types:
+  # -------------------------
+  # TECHNICAL ARCHITECTURE DIAGRAMS
+  # -------------------------
+  # Creates cloud infrastructure and system architecture diagrams
+  # Uses the 'diagrams' Python library
+  architecture:
+    # Enable/disable this diagram type
+    enabled: true
+
+    # Display name for this diagram type
+    display_name: "Technical Architecture Diagram"
+
+    # Description shown in help
+    description: "Generate cloud infrastructure and system architecture diagrams"
+
+    # Renderer to use: "diagrams" (Python diagrams library)
+    renderer: "diagrams"
+
+    # Default output format: png, svg, pdf, dot
+    default_format: "png"
+
+    # Available output formats for this type
+    available_formats:
+      - "png"
+      - "svg"
+      - "pdf"
+      - "dot"
+
+    # Default graph direction: TB (top-bottom), BT, LR (left-right), RL
+    default_direction: "LR"
+
+    # Show diagram after generation
+    show_on_complete: false
+
+    # Graph attributes for customization
+    graph_attr:
+      # Font name for labels
+      fontname: "Sans-Serif"
+      # Font size for labels
+      fontsize: "12"
+      # Background color (transparent or color name/hex)
+      bgcolor: "transparent"
+      # Spacing between ranks
+      ranksep: "0.8"
+      # Spacing between nodes
+      nodesep: "0.6"
+      # DPI for rasterized output
+      dpi: "150"
+
+    # Supported cloud providers for icons
+    # Options: aws, azure, gcp, kubernetes, onprem, generic, programming,
+    #          saas, firebase, elastic, outscale, openstack, alibabacloud, oci
+    supported_providers:
+      - "aws"
+      - "azure"
+      - "gcp"
+      - "kubernetes"
+      - "onprem"
+      - "generic"
+      - "programming"
+      - "saas"
+
+    # Cluster styling (grouping of components)
+    cluster_style:
+      # Default cluster background color
+      bgcolor: "#E8F4FD"
+      # Cluster border color
+      pencolor: "#3182CE"
+      # Cluster border width
+      penwidth: "2.0"
+      # Font color for cluster labels
+      fontcolor: "#2D3748"
+
+  # -------------------------
+  # UML DIAGRAMS
+  # -------------------------
+  # Creates UML diagrams including class, component, and use case diagrams
+  # Uses PlantUML syntax rendered via plantuml library
+  uml:
+    enabled: true
+    display_name: "UML Diagram"
+    description: "Generate UML diagrams (class, component, use case, activity)"
+
+    # Renderer: "plantuml" or "mermaid"
+    renderer: "plantuml"
+
+    default_format: "png"
+    available_formats:
+      - "png"
+      - "svg"
+      - "eps"
+      - "pdf"
+
+    # UML diagram subtypes
+    subtypes:
+      class:
+        enabled: true
+        description: "Class diagrams showing classes, attributes, methods, relationships"
+      component:
+        enabled: true
+        description: "Component diagrams showing system components and dependencies"
+      usecase:
+        enabled: true
+        description: "Use case diagrams showing actors and use cases"
+      activity:
+        enabled: true
+        description: "Activity diagrams showing workflows and processes"
+      state:
+        enabled: true
+        description: "State diagrams showing state transitions"
+      object:
+        enabled: true
+        description: "Object diagrams showing instances and relationships"
+
+    # PlantUML server URL (for remote rendering)
+    # Set to null to use local JAR
+    plantuml_server: null
+
+    # Local PlantUML JAR path (downloaded automatically if not present)
+    plantuml_jar: null
+
+    # Theme for PlantUML diagrams
+    # Options: default, cerulean, cyborg, materia, minty, sketchy, superhero, united
+    theme: "default"
+
+    # Skin parameters for styling
+    skin_params:
+      # Background color
+      backgroundColor: "#FFFFFF"
+      # Default font name
+      defaultFontName: "Sans-Serif"
+      # Default font size
+      defaultFontSize: 12
+      # Arrow color
+      arrowColor: "#333333"
+      # Border color
+      borderColor: "#333333"
+      # Class background color
+      classBackgroundColor: "#FEFECE"
+      # Class border color
+      classBorderColor: "#A80036"
+
+  # -------------------------
+  # SEQUENCE DIAGRAMS
+  # -------------------------
+  # Creates sequence diagrams showing interactions between components over time
+  sequence:
+    enabled: true
+    display_name: "Sequence Diagram"
+    description: "Generate sequence diagrams showing component interactions over time"
+
+    # Renderer: "plantuml" or "mermaid"
+    renderer: "plantuml"
+
+    default_format: "png"
+    available_formats:
+      - "png"
+      - "svg"
+      - "pdf"
+
+    # Auto-number messages in sequence
+    autonumber: true
+
+    # Show return messages
+    show_return: true
+
+    # Participant style: actor, participant, boundary, control, entity, database, collections, queue
+    default_participant_style: "participant"
+
+    # Sequence diagram specific styling
+    style:
+      # Participant background color
+      participantBackgroundColor: "#FEFECE"
+      # Participant border color
+      participantBorderColor: "#A80036"
+      # Lifeline color
+      lifelineColor: "#A80036"
+      # Arrow color
+      arrowColor: "#333333"
+      # Note background color
+      noteBackgroundColor: "#FBFB77"
+      # Activation bar color
+      activationBackgroundColor: "#F1F1F1"
+
+  # -------------------------
+  # MIND MAPS
+  # -------------------------
+  # Creates mind maps for brainstorming and concept visualization
+  mindmap:
+    enabled: true
+    display_name: "Mind Map"
+    description: "Generate mind maps for brainstorming and concept visualization"
+
+    # Renderer: "plantuml", "mermaid", or "graphviz"
+    renderer: "plantuml"
+
+    default_format: "png"
+    available_formats:
+      - "png"
+      - "svg"
+      - "pdf"
+
+    # Mind map layout style: default, tree, radial
+    layout_style: "default"
+
+    # Color scheme for nodes
+    # Options: default, pastel, vibrant, monochrome, earth, ocean
+    color_scheme: "default"
+
+    # Maximum depth levels to show
+    max_depth: 6
+
+    # Node styling by level (colors for each depth level)
+    level_colors:
+      0: "#4299E1"  # Root - Blue
+      1: "#48BB78"  # Level 1 - Green
+      2: "#ED8936"  # Level 2 - Orange
+      3: "#9F7AEA"  # Level 3 - Purple
+      4: "#F56565"  # Level 4 - Red
+      5: "#38B2AC"  # Level 5 - Teal
+
+    # Node shape: rectangle, rounded, ellipse, cloud
+    node_shape: "rounded"
+
+    # Connection line style: straight, curved, orthogonal
+    line_style: "curved"
+
+  # -------------------------
+  # FLOWCHARTS
+  # -------------------------
+  # Creates flowcharts for process documentation
+  flowchart:
+    enabled: true
+    display_name: "Flowchart"
+    description: "Generate flowcharts for process and workflow documentation"
+
+    renderer: "mermaid"
+
+    default_format: "png"
+    available_formats:
+      - "png"
+      - "svg"
+      - "pdf"
+
+    # Default flow direction: TB, BT, LR, RL
+    default_direction: "TB"
+
+    # Node styling
+    node_style:
+      # Default node shape: rectangle, rounded, stadium, subroutine,
+      # cylindrical, circle, asymmetric, rhombus, hexagon, parallelogram, trapezoid
+      default_shape: "rounded"
+      # Fill color
+      fill_color: "#E8F4FD"
+      # Border color
+      stroke_color: "#3182CE"
+      # Border width
+      stroke_width: "2px"
+
+    # Link/arrow styling
+    link_style:
+      # Arrow type: arrow, open, circle, cross
+      arrow_type: "arrow"
+      # Line color
+      stroke_color: "#333333"
+      # Line width
+      stroke_width: "2px"
+
+  # -------------------------
+  # ENTITY RELATIONSHIP DIAGRAMS
+  # -------------------------
+  # Creates ER diagrams for database schema visualization
+  er_diagram:
+    enabled: true
+    display_name: "Entity Relationship Diagram"
+    description: "Generate ER diagrams for database schema visualization"
+
+    renderer: "mermaid"
+
+    default_format: "png"
+    available_formats:
+      - "png"
+      - "svg"
+      - "pdf"
+
+    # Show entity attributes
+    show_attributes: true
+
+    # Show primary keys
+    show_primary_keys: true
+
+    # Show foreign keys
+    show_foreign_keys: true
+
+    # Relationship notation: chen, crow (crow's foot), uml
+    notation: "crow"
+
+# -----------------------------------------------------------------------------
+# PROMPT TEMPLATES
+# -----------------------------------------------------------------------------
+# Templates used to construct prompts sent to the LLM
+# Supports variable substitution with {variable_name} syntax
+# -----------------------------------------------------------------------------
+prompt_templates:
+  # System prompt that sets context for the LLM
+  system_prompt: |
+    You are an expert diagram generator assistant. Your task is to convert natural
+    language descriptions into executable diagram code.
+
+    IMPORTANT RULES:
+    1. Generate ONLY valid, executable code - no explanations or markdown
+    2. Use the exact diagram library syntax specified
+    3. Include all necessary imports at the top
+    4. Use descriptive variable names
+    5. Add appropriate labels and groupings
+    6. Follow best practices for the diagram type
+
+    Output ONLY the code, nothing else.
+
+  # Template for architecture diagrams
+  architecture_prompt: |
+    Generate a Python diagram using the 'diagrams' library for the following system:
+
+    {user_prompt}
+
+    Requirements:
+    - Use the 'diagrams' library (from diagrams import Diagram, Cluster, Edge)
+    - Import appropriate node types from diagrams.{provider} modules
+    - Group related components using Cluster
+    - Use Edge for custom connections if needed
+    - Set filename="{output_name}" and show=False in Diagram constructor
+    - Use direction="{direction}" for layout
+
+    Available providers: aws, azure, gcp, k8s, onprem, generic, programming, saas
+
+    Generate only the Python code, no explanations.
+
+  # Template for UML diagrams
+  uml_prompt: |
+    Generate PlantUML code for the following {subtype} diagram:
+
+    {user_prompt}
+
+    Requirements:
+    - Start with @startuml and end with @enduml
+    - Use proper PlantUML syntax for {subtype} diagrams
+    - Include appropriate relationships and multiplicities
+    - Add meaningful labels and notes where appropriate
+    - Use proper visibility markers (+, -, #, ~) for class members
+
+    Generate only the PlantUML code, no explanations.
+
+  # Template for sequence diagrams
+  sequence_prompt: |
+    Generate PlantUML sequence diagram code for the following interaction:
+
+    {user_prompt}
+
+    Requirements:
+    - Start with @startuml and end with @enduml
+    - Define all participants at the top
+    - Show clear message flows with arrows (->)
+    - Include return messages where appropriate
+    - Use activation bars for processing
+    - Add notes for important clarifications
+    - Use alt/else blocks for conditions
+    - Use loop blocks for iterations
+
+    Generate only the PlantUML code, no explanations.
+
+  # Template for mind maps
+  mindmap_prompt: |
+    Generate PlantUML mind map code for the following concept:
+
+    {user_prompt}
+
+    Requirements:
+    - Start with @startmindmap and end with @endmindmap
+    - Use * for root, ** for level 1, *** for level 2, etc.
+    - Organize information hierarchically
+    - Keep node labels concise
+    - Group related concepts together
+    - Use appropriate depth (max {max_depth} levels)
+
+    Generate only the PlantUML code, no explanations.
+
+  # Template for flowcharts
+  flowchart_prompt: |
+    Generate Mermaid flowchart code for the following process:
+
+    {user_prompt}
+
+    Requirements:
+    - Start with 'flowchart {direction}'
+    - Use appropriate node shapes ([] for process, {{}} for decision, etc.)
+    - Show clear flow with arrows (-->)
+    - Add labels to connections where needed
+    - Use subgraphs for grouping if appropriate
+
+    Generate only the Mermaid code, no explanations.
+
+  # Template for ER diagrams
+  er_diagram_prompt: |
+    Generate Mermaid ER diagram code for the following data model:
+
+    {user_prompt}
+
+    Requirements:
+    - Start with 'erDiagram'
+    - Define all entities with their attributes
+    - Use proper data types (string, int, datetime, etc.)
+    - Show relationships with cardinality (||--o{, etc.)
+    - Mark primary keys with PK
+    - Mark foreign keys with FK
+
+    Generate only the Mermaid code, no explanations.
+
+# -----------------------------------------------------------------------------
+# OUTPUT SETTINGS
+# -----------------------------------------------------------------------------
+# Configuration for diagram output and file handling
+# -----------------------------------------------------------------------------
+output:
+  # Default output format if not specified per diagram type
+  default_format: "png"
+
+  # Image quality settings
+  quality:
+    # DPI for rasterized output (72, 96, 150, 300)
+    dpi: 150
+    # Image scale factor
+    scale: 1.0
+    # Anti-aliasing: true/false
+    antialias: true
+
+  # File naming
+  naming:
+    # Prefix for output files
+    prefix: "diagram"
+    # Include timestamp in filename
+    include_timestamp: true
+    # Timestamp format (Python strftime format)
+    timestamp_format: "%Y%m%d_%H%M%S"
+    # Separator between name parts
+    separator: "_"
+
+  # Code output (save generated code alongside diagram)
+  save_code: true
+
+  # Code file extension based on renderer
+  code_extensions:
+    diagrams: ".py"
+    plantuml: ".puml"
+    mermaid: ".mmd"
+
+  # Metadata
+  save_metadata: true
+  metadata_format: "json"  # json or yaml
+
+# -----------------------------------------------------------------------------
+# EXECUTION SETTINGS
+# -----------------------------------------------------------------------------
+# Settings for code execution and safety
+# -----------------------------------------------------------------------------
+execution:
+  # Enable/disable code execution (if disabled, only generates code)
+  enabled: true
+
+  # Timeout for code execution in seconds
+  timeout: 60
+
+  # Maximum retries for failed execution
+  max_retries: 2
+
+  # Sandbox mode: run generated code in isolated environment
+  sandbox: true
+
+  # Allowed imports for sandboxed execution
+  allowed_imports:
+    - "diagrams"
+    - "diagrams.*"
+    - "os"
+    - "pathlib"
+
+  # Code validation before execution
+  validate_code: true
+
+  # Validation rules
+  validation:
+    # Maximum lines of code
+    max_lines: 500
+    # Disallowed patterns (regex)
+    disallowed_patterns:
+      - "subprocess"
+      - "eval\\("
+      - "exec\\("
+      - "__import__"
+      - "open\\("
+      - "os\\.system"
+      - "os\\.popen"
+
+# -----------------------------------------------------------------------------
+# CACHING
+# -----------------------------------------------------------------------------
+# Cache settings for improved performance
+# -----------------------------------------------------------------------------
+cache:
+  # Enable caching of LLM responses
+  enabled: true
+
+  # Cache backend: memory, file, redis
+  backend: "file"
+
+  # Cache directory (for file backend)
+  cache_dir: "./.cache"
+
+  # Cache TTL in seconds (0 = no expiration)
+  ttl: 86400  # 24 hours
+
+  # Maximum cache size in MB
+  max_size_mb: 100
+
+  # Cache key includes these factors
+  key_factors:
+    - "prompt"
+    - "diagram_type"
+    - "model_id"
+
+# -----------------------------------------------------------------------------
+# INTERACTIVE MODE
+# -----------------------------------------------------------------------------
+# Settings for interactive/CLI usage
+# -----------------------------------------------------------------------------
+interactive:
+  # Enable interactive prompt mode
+  enabled: true
+
+  # Show preview after generation
+  auto_preview: false
+
+  # History file for prompts
+  history_file: "./.diagram_history"
+
+  # Maximum history entries
+  max_history: 100
+
+  # Enable auto-suggestions
+  auto_suggest: true
+
+  # Color scheme for CLI: auto, dark, light, none
+  color_scheme: "auto"
+
+# -----------------------------------------------------------------------------
+# EXAMPLES AND PRESETS
+# -----------------------------------------------------------------------------
+# Pre-configured example prompts for quick diagram generation
+# -----------------------------------------------------------------------------
+examples:
+  # Architecture examples
+  architecture:
+    - name: "Simple Web Application"
+      prompt: "A web application with a React frontend, Node.js API, and PostgreSQL database"
+    - name: "Microservices Architecture"
+      prompt: "A microservices architecture with API Gateway, multiple services, message queue, and databases"
+    - name: "AWS Serverless"
+      prompt: "AWS serverless architecture with API Gateway, Lambda functions, DynamoDB, and S3"
+
+  # UML examples
+  uml:
+    - name: "E-commerce Classes"
+      prompt: "Class diagram for an e-commerce system with User, Product, Order, and Payment classes"
+    - name: "MVC Pattern"
+      prompt: "Component diagram showing Model-View-Controller pattern"
+
+  # Sequence examples
+  sequence:
+    - name: "User Authentication"
+      prompt: "Sequence diagram for user login with OAuth2 authentication flow"
+    - name: "Order Processing"
+      prompt: "Sequence diagram for processing an e-commerce order from cart to confirmation"
+
+  # Mind map examples
+  mindmap:
+    - name: "Project Planning"
+      prompt: "Mind map for software project planning including requirements, design, development, and testing"
+    - name: "Technology Stack"
+      prompt: "Mind map organizing frontend, backend, database, and DevOps technologies"

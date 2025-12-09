@@ -1,0 +1,255 @@
+# Example Prompts for Diagram-as-Code Generator
+# Use these prompts as inspiration or test the application
+
+architecture:
+  - name: "Simple Web Application"
+    prompt: "A web application with a React frontend, Node.js API, and PostgreSQL database"
+    expected_components:
+      - "Frontend (React)"
+      - "API Server (Node.js)"
+      - "Database (PostgreSQL)"
+
+  - name: "Microservices Architecture"
+    prompt: >
+      A microservices architecture with:
+      - API Gateway for routing
+      - User Service with its own database
+      - Order Service with its own database
+      - Product Service with caching
+      - Message queue for async communication
+    expected_components:
+      - "API Gateway"
+      - "User Service"
+      - "Order Service"
+      - "Product Service"
+      - "Message Queue"
+      - "Databases"
+      - "Cache"
+
+  - name: "AWS Serverless Architecture"
+    prompt: >
+      AWS serverless architecture including:
+      - API Gateway for HTTP endpoints
+      - Lambda functions for business logic
+      - DynamoDB for data storage
+      - S3 for file storage
+      - SNS for notifications
+      - CloudWatch for monitoring
+    expected_components:
+      - "API Gateway"
+      - "Lambda Functions"
+      - "DynamoDB"
+      - "S3"
+      - "SNS"
+      - "CloudWatch"
+
+  - name: "Kubernetes Deployment"
+    prompt: >
+      Kubernetes deployment with:
+      - Ingress controller
+      - Multiple pods with auto-scaling
+      - ConfigMaps and Secrets
+      - Persistent volume claims
+      - Service mesh (Istio)
+    expected_components:
+      - "Ingress"
+      - "Pods"
+      - "Services"
+      - "ConfigMap"
+      - "Secret"
+      - "PVC"
+
+uml:
+  - name: "E-commerce Class Diagram"
+    prompt: >
+      Class diagram for an e-commerce system with:
+      - User class with authentication methods
+      - Product class with inventory tracking
+      - Order class with status management
+      - Payment class supporting multiple payment methods
+      - Show inheritance and associations
+    expected_elements:
+      - "User class"
+      - "Product class"
+      - "Order class"
+      - "Payment class"
+      - "Relationships"
+
+  - name: "Design Pattern - Factory"
+    prompt: >
+      Class diagram showing the Factory design pattern with:
+      - Abstract Product interface
+      - Concrete Products (ProductA, ProductB)
+      - Abstract Factory
+      - Concrete Factories
+    expected_elements:
+      - "Product interface"
+      - "ConcreteProduct classes"
+      - "Factory interface"
+      - "ConcreteFactory classes"
+
+  - name: "Use Case - Online Shopping"
+    prompt: >
+      Use case diagram for online shopping:
+      - Actors: Customer, Admin, Payment System
+      - Use cases: Browse Products, Add to Cart, Checkout, Process Payment, Manage Inventory
+      - Include and extend relationships
+    expected_elements:
+      - "Customer actor"
+      - "Admin actor"
+      - "Payment System actor"
+      - "Use cases with relationships"
+
+sequence:
+  - name: "User Authentication"
+    prompt: >
+      Sequence diagram for user login with OAuth2:
+      1. User clicks login button
+      2. Frontend redirects to OAuth provider
+      3. User authenticates with provider
+      4. Provider returns authorization code
+      5. Frontend exchanges code for tokens
+      6. Backend validates tokens
+      7. User session is created
+    expected_elements:
+      - "User"
+      - "Frontend"
+      - "OAuth Provider"
+      - "Backend"
+      - "Message flows"
+
+  - name: "Order Processing"
+    prompt: >
+      Sequence diagram for e-commerce order processing:
+      1. Customer places order
+      2. Order service validates items
+      3. Inventory service reserves stock
+      4. Payment service processes payment
+      5. If payment succeeds, confirm order
+      6. If payment fails, release stock
+      7. Notification service sends confirmation
+    expected_elements:
+      - "Customer"
+      - "Order Service"
+      - "Inventory Service"
+      - "Payment Service"
+      - "Notification Service"
+      - "Alt/else blocks"
+
+  - name: "API Request Flow"
+    prompt: >
+      Sequence diagram for REST API request:
+      1. Client sends HTTP request
+      2. API Gateway validates API key
+      3. Rate limiter checks quota
+      4. Request is routed to service
+      5. Service queries database
+      6. Response flows back through layers
+    expected_elements:
+      - "Client"
+      - "API Gateway"
+      - "Rate Limiter"
+      - "Service"
+      - "Database"
+
+mindmap:
+  - name: "Software Development"
+    prompt: >
+      Mind map about software development covering:
+      - Frontend development (React, Vue, Angular, CSS, HTML)
+      - Backend development (Python, Java, Node.js, Go)
+      - Databases (SQL, NoSQL, Graph)
+      - DevOps (CI/CD, Containers, Cloud)
+      - Testing (Unit, Integration, E2E)
+    expected_elements:
+      - "Central node: Software Development"
+      - "Frontend branch"
+      - "Backend branch"
+      - "Database branch"
+      - "DevOps branch"
+      - "Testing branch"
+
+  - name: "Project Planning"
+    prompt: >
+      Mind map for software project planning:
+      - Requirements gathering
+      - Design phase
+      - Development sprints
+      - Testing strategy
+      - Deployment plan
+      - Maintenance
+    expected_elements:
+      - "Project phases"
+      - "Sub-tasks for each phase"
+      - "Hierarchical organization"
+
+flowchart:
+  - name: "User Registration"
+    prompt: >
+      Flowchart for user registration process:
+      1. Start
+      2. User enters email
+      3. Check if email exists
+      4. If exists, show error
+      5. If not, create account
+      6. Send verification email
+      7. User clicks verification link
+      8. Activate account
+      9. End
+    expected_elements:
+      - "Start/End nodes"
+      - "Process steps"
+      - "Decision diamond"
+      - "Flow arrows"
+
+  - name: "CI/CD Pipeline"
+    prompt: >
+      Flowchart for CI/CD pipeline:
+      - Code commit triggers pipeline
+      - Run linting and tests
+      - Build Docker image
+      - Push to registry
+      - Deploy to staging
+      - Run integration tests
+      - If tests pass, deploy to production
+      - If tests fail, notify team
+    expected_elements:
+      - "Sequential steps"
+      - "Decision points"
+      - "Parallel paths"
+      - "Subgraphs"
+
+er_diagram:
+  - name: "Blog Database"
+    prompt: >
+      ER diagram for a blog system:
+      - Users table (id, username, email, password_hash, created_at)
+      - Posts table (id, author_id, title, content, status, published_at)
+      - Comments table (id, post_id, user_id, content, created_at)
+      - Tags table (id, name)
+      - Post_Tags junction table
+      - Show relationships and cardinality
+    expected_elements:
+      - "Users entity"
+      - "Posts entity"
+      - "Comments entity"
+      - "Tags entity"
+      - "Relationships with cardinality"
+
+  - name: "E-commerce Database"
+    prompt: >
+      ER diagram for e-commerce database:
+      - Customers with addresses
+      - Products with categories
+      - Orders with line items
+      - Payments
+      - Reviews
+      - Show primary keys, foreign keys, and relationships
+    expected_elements:
+      - "Customer entity"
+      - "Product entity"
+      - "Order entity"
+      - "Payment entity"
+      - "Review entity"
+      - "One-to-many relationships"
+      - "Many-to-many relationships"
